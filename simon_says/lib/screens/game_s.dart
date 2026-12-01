@@ -175,7 +175,10 @@ class _GameScreenState extends State<GameScreen> {
     final playAgain = await Navigator.push<bool>(
       context,
       MaterialPageRoute<bool>(
-        builder: (_) => GameOverScreen(score: _score),
+        builder: (_) => PopScope(
+          canPop: false,
+          child: GameOverScreen(score: _score),
+        ),
       ),
     );
 
