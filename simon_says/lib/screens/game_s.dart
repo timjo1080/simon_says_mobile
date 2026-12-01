@@ -90,6 +90,13 @@ class _GameScreenState extends State<GameScreen> {
       _showingSequence = true;
     });
 
+    // Give the player a moment before the first button of a new game.
+    if (_sequence.length == 1) {
+      await Future.delayed(const Duration(seconds: 1));
+
+      if (!mounted) return;
+    }
+
     final sequenceToShow = widget.settings.showOnlyNext
         ? [_sequence.last]
         : _sequence;
