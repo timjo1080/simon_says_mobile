@@ -2,11 +2,13 @@ import 'dart:math';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 //import 'package:audioplayers/audioplayers.dart';
 
 import '../widgets/color_button.dart';
 import '../models/game_settings.dart';
 import 'game_over_screen.dart';
+import 'leaderboard_screen.dart';
 
 class GameScreen extends StatefulWidget {
   final GameSettings settings;
@@ -41,6 +43,7 @@ class _GameScreenState extends State<GameScreen> {
   int _playerIndex = 0;
   int _activeButton = -1;
   int _score = 0;
+  int _highScore = 0;
 
   bool _showingSequence = true;
   bool _gameOver = false;
@@ -61,7 +64,23 @@ class _GameScreenState extends State<GameScreen> {
     _score = 0;
     _gameOver = false;
 
+    _loadHighScore();
     _playSequence();
+  }
+
+  Future<void> _loadHighScore() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final scores = readHighScores(preferences);
+
+      if (!mounted) return;
+
+      setState(() {
+        _highScore = scores.isEmpty ? 0 : scores.first.score;
+      });
+    } catch (_) {
+      // Keep the current high score if it can't be loaded.
+    }
   }
 
   Future<void> _playSequence() async {
@@ -255,6 +274,13 @@ class _GameScreenState extends State<GameScreen> {
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                       ),
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    Text(
+                      'High Score: $_highScore',
+                      style: const TextStyle(fontSize: 17),
                     ),
 
                     const SizedBox(height: 8),
