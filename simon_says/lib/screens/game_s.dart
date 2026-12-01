@@ -65,6 +65,8 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _playSequence() async {
+    _inputTimer?.cancel();
+
     setState(() {
       _showingSequence = true;
     });
